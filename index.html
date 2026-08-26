@@ -1033,6 +1033,273 @@
             transform: translateY(-4px);
         }
 
+        /* --- VISITING CARD STYLES --- */
+        .vcard-section {
+            padding: 80px 8%;
+            background: rgba(220, 232, 223, 0.25);
+            border-top: 1px solid rgba(35, 71, 51, 0.08);
+            border-bottom: 1px solid rgba(35, 71, 51, 0.08);
+        }
+
+        .vcard-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .vcard-wrapper {
+            perspective: 1000px;
+        }
+
+        .vcard {
+            width: 380px;
+            height: 220px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(35, 71, 51, 0.12);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .vcard:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 45px rgba(35, 71, 51, 0.2);
+        }
+
+        /* Front Card */
+        .vcard-front {
+            background: linear-gradient(135deg, var(--emerald) 0%, #173123 100%);
+            color: white;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .vcard-front::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(205, 162, 38, 0.25), transparent 70%);
+            pointer-events: none;
+        }
+
+        .vcard-front::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -40px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(220, 238, 223, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .vcard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 2;
+        }
+
+        .vcard-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+        }
+
+        .vcard-logo-box svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--gold);
+        }
+
+        .vcard-qr-box {
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vcard-qr-box img {
+            width: 54px;
+            height: 54px;
+            display: block;
+        }
+
+        .vcard-body {
+            z-index: 2;
+        }
+
+        .vcard-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .vcard-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .vcard-footer {
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 8px;
+        }
+
+        .vcard-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vcard-info-item i {
+            color: var(--gold);
+            width: 12px;
+            font-size: 0.75rem;
+        }
+
+        /* Back Card */
+        .vcard-back {
+            background: #ffffff;
+            color: var(--text);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(35, 71, 51, 0.12);
+        }
+
+        .vcard-back-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--sage);
+            padding-bottom: 8px;
+        }
+
+        .vcard-back-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--emerald);
+            letter-spacing: 1px;
+        }
+
+        .vcard-back-sub {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .vcard-back-body {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .vcard-back-qr {
+            background: #f4f8f5;
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid var(--sage);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .vcard-back-qr img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .vcard-back-qr span {
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--emerald);
+            letter-spacing: 0.5px;
+        }
+
+        .vcard-back-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.74rem;
+        }
+
+        .vcard-back-details div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        .vcard-back-details i {
+            color: var(--emerald);
+            width: 14px;
+        }
+
+        .vcard-back-footer {
+            background: var(--emerald);
+            color: white;
+            margin: 0 -24px -24px -24px;
+            padding: 8px 24px;
+            font-size: 0.65rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.5px;
+        }
+
+        .vcard-back-footer span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .card-label {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-top: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
         /* --- MODALS & LIGHTBOX --- */
         .modal {
             position: fixed;
@@ -1222,6 +1489,8 @@
             .timeline-dot { left: 11px !important; right: auto !important; }
             .contact-btns { flex-direction: column; align-items: center; }
             .contact-btn { width: 100%; max-width: 280px; justify-content: center; }
+            .vcard-container { flex-direction: column; }
+            .vcard { width: 340px; height: 210px; }
         }
     </style>
 </head>
@@ -1258,6 +1527,7 @@
             <li><a href="#research">Research</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#vcard">Visiting Card</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="mobile-btn" id="mobile-toggle">
@@ -1391,11 +1661,11 @@
                 <div class="counter-title">QGIS Plugins</div>
             </div>
             <div class="counter-card reveal">
-                <div class="counter" data-target="5">0</div>
+                <div class="counter" data-target="7">0</div>
                 <div class="counter-title">Major Planning Projects</div>
             </div>
             <div class="counter-card reveal">
-                <div class="counter" data-target="2">0</div>
+                <div class="counter" data-target="3">0</div>
                 <div class="counter-title">Internships</div>
             </div>
             <div class="counter-card reveal">
@@ -1457,6 +1727,30 @@
         <p class="section-sub reveal">A showcase of spatial analytics blueprints, site layouts, and municipal Master Plans.</p>
         <div class="projects-grid">
             
+            <div class="project-card reveal" onclick="openProjectModal('AMRUT 2.0 Master Plans & Field Surveys', 'Preparation of AMRUT 2.0 masterplans and field surveys of Hamirpur and Bilaspur in Himachal Pradesh.')">
+                <div class="project-info">
+                    <h3>AMRUT 2.0 Master Plans & Field Surveys (HP)</h3>
+                    <p>Preparation of AMRUT 2.0 masterplans and field surveys of Hamirpur and Bilaspur in Himachal Pradesh.</p>
+                    <div class="project-tags">
+                        <span>AMRUT 2.0</span>
+                        <span>Field Survey</span>
+                        <span>Master Planning</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal" onclick="openProjectModal('AMRUT 2.0 Land Use Preparation', 'Preparation of land use maps and spatial planning for Bagaha, Saharsa, and Darbhanga in Bihar under the AMRUT 2.0 framework.')">
+                <div class="project-info">
+                    <h3>AMRUT 2.0 Land Use Preparation (Bihar)</h3>
+                    <p>Preparation of land use maps and spatial planning for Bagaha, Saharsa, and Darbhanga in Bihar under the AMRUT 2.0 framework.</p>
+                    <div class="project-tags">
+                        <span>AMRUT 2.0</span>
+                        <span>Land Use</span>
+                        <span>Spatial Analysis</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="project-card reveal" onclick="openProjectModal('Kullampatti Village Developement Plan', 'Comprehensive village-level spatial planning including land-use allocation, road hierarchy, infrastructure proposals, public amenities, and sustainable future growth strategies.')">
                 <div class="project-info">
                     <h3>Kullampatti Village Development Plan</h3>
@@ -1524,6 +1818,15 @@
                     <h4>LSGD Internship</h4>
                     <p><strong>Location:</strong> Thiruvananthapuram</p>
                     <p>Assisted local self-government engineers in updating geospatial asset registries and spatial transport networks.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <h3>2026</h3>
+                    <h4>Internship at Shaping Spaces Consultants Private Limited</h4>
+                    <p><strong>Location:</strong> Greater Noida</p>
+                    <p>Worked in preparation of AMRUT 2.0 masterplans and field surveys of Hamirpur and Bilaspur in Himachal Pradesh. Also worked in preparation of land use of Bagaha, Saharsa, and Darbhanga in Bihar under AMRUT 2.0.</p>
                 </div>
             </div>
             <div class="timeline-item reveal">
@@ -1737,6 +2040,77 @@
         </div>
     </section>
 
+    <!-- VISITING CARD SECTION -->
+    <section id="vcard" class="vcard-section">
+        <h2 class="section-title reveal">Digital Visiting Card</h2>
+        <p class="section-sub reveal">Professional identity card designed with brand colors, details, and scannable QR codes for instant connection.</p>
+        
+        <div class="vcard-container reveal">
+            <!-- FRONT SIDE -->
+            <div class="vcard-wrapper">
+                <div class="vcard vcard-front">
+                    <div class="vcard-header">
+                        <div class="vcard-logo-box">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12,2L2,22H22L12,2M12,6L18.8,18H5.2L12,6M12,9L9,14H15L12,9Z"/>
+                            </svg>
+                            ABISHEK R
+                        </div>
+                        <div class="vcard-qr-box">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=mailto:abishek.b.plan@gmail.com&color=234733" alt="Email QR Code">
+                        </div>
+                    </div>
+                    <div class="vcard-body">
+                        <div class="vcard-name">ABISHEK R</div>
+                        <div class="vcard-title">Urban Planner & Spatial analyst</div>
+                    </div>
+                    <div class="vcard-footer">
+                        <div class="vcard-info-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>SAP, Anna University, Chennai</span>
+                        </div>
+                        <div class="vcard-info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>abishek.b.plan@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-label">Front Side (Scan for Email)</div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="vcard-wrapper">
+                <div class="vcard vcard-back">
+                    <div class="vcard-back-header">
+                        <div>
+                            <div class="vcard-back-title">ABISHEK R</div>
+                            <div class="vcard-back-sub">Bachelor of Planning (2027)</div>
+                        </div>
+                        <div style="font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; color: var(--emerald);">
+                            SPATIAL ANALYST
+                        </div>
+                    </div>
+                    <div class="vcard-back-body">
+                        <div class="vcard-back-qr">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.linkedin.com/in/abishek-ra&color=234733" alt="LinkedIn QR Code">
+                            <span>SCAN LINKEDIN</span>
+                        </div>
+                        <div class="vcard-back-details">
+                            <div><i class="fa-brands fa-linkedin"></i> linkedin.com/in/abishek-ra</div>
+                            <div><i class="fa-solid fa-earth-americas"></i> QGIS Plugin Developer</div>
+                            <div><i class="fa-solid fa-map-location-dot"></i> Masterplan & GIS Specialist</div>
+                        </div>
+                    </div>
+                    <div class="vcard-back-footer">
+                        <div>Anna University • SAP Chennai</div>
+                        <span>https://abishek-bplan.github.io/</span>
+                    </div>
+                </div>
+                <div class="card-label">Back Side (Scan for LinkedIn)</div>
+            </div>
+        </div>
+    </section>
+
     <section id="contact">
         <div class="contact-wrap reveal">
             <h2 class="section-title">Connect Professionally</h2>
@@ -1746,7 +2120,7 @@
                     <i class="fa-brands fa-linkedin"></i> LinkedIn
                 </a>
                 <a href="mailto:abishek.b.plan@gmail.com" class="contact-btn btn-email">
-                    <i class="fa-solid fa-envelope"></i> Email Application
+                    <i class="fa-solid fa-envelope"></i> Connect via Email
                 </a>
             </div>
         </div>
@@ -1994,7 +2368,7 @@
                 const counterUpdater = setInterval(() => {
                     currentValue += incrementRate;
                     if (currentValue >= targetValue) {
-                        counter.textContent = targetValue + (targetValue === 5 ? '+' : '');
+                        counter.textContent = targetValue + (targetValue === 5 || targetValue === 7 || targetValue === 3 ? '+' : '');
                         clearInterval(counterUpdater);
                     } else {
                         counter.textContent = currentValue;
